@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>你的社交电量测试</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(165deg,#fdf6f9 0%,#f3ecff 55%,#eef4ff 100%);
+    min-height:100vh;color:#2b2733;padding:20px 16px 44px;
+    display:flex;align-items:flex-start;justify-content:center;
+  }
+  .wrap{width:100%;max-width:420px}
+  .card{background:#fff;border-radius:22px;padding:26px 22px;box-shadow:0 12px 34px rgba(126,94,168,.13)}
+  h1{font-size:22px;line-height:1.35;letter-spacing:-.3px}
+  .sub{font-size:13px;color:#8a8399;margin-top:9px;line-height:1.6}
+  .badge{
+    display:inline-block;background:#f0e7ff;color:#7c4dd6;
+    font-size:11px;font-weight:600;padding:5px 11px;border-radius:20px;margin-bottom:14px
+  }
+  .btn{
+    display:block;width:100%;border:0;border-radius:15px;padding:15px;
+    font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;
+    background:linear-gradient(135deg,#a86ef0,#7c4dd6);color:#fff;
+    box-shadow:0 8px 20px rgba(124,77,214,.28);
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#f4f0fb;color:#7c4dd6;box-shadow:none}
+  .progress{height:5px;background:#efe9f8;border-radius:3px;overflow:hidden;margin-bottom:20px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a86ef0,#7c4dd6);transition:width .3s}
+  .qnum{font-size:12px;color:#a9a2b8;margin-bottom:12px;letter-spacing:.5px}
+  .qtext{font-size:18px;line-height:1.55;font-weight:600;margin-bottom:20px;min-height:56px}
+  .opt{
+    display:block;width:100%;text-align:left;border:1.5px solid #eee7f9;background:#fbf9ff;
+    border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:15px;
+    font-family:inherit;color:#3b3547;cursor:pointer;transition:.15s;
+  }
+  .opt:active{background:#f1e8ff;border-color:#c9a8f5}
+  .opt.sel{background:#f1e8ff;border-color:#b493ea;font-weight:700;color:#7c4dd6}
+  .back{margin-top:6px;background:none;border:none;font-family:inherit;font-size:13px;
+    color:#a9a2b8;padding:12px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .back:active{color:#7c4dd6}
+  .back.off{visibility:hidden}
+  .dim{margin:16px 0 8px}
+  .dim .row{display:flex;justify-content:space-between;font-size:13px;color:#6b6379;margin-bottom:6px}
+  .dim .bar{height:9px;background:#f0ebfa;border-radius:6px;overflow:hidden}
+  .dim .bar i{display:block;height:100%;width:0;border-radius:6px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .a i{background:linear-gradient(90deg,#ffa8c5,#ff6f9c)}
+  .b i{background:linear-gradient(90deg,#9ecbff,#5b9dfb)}
+  .type{font-size:26px;font-weight:800;letter-spacing:-.5px;margin:6px 0 4px}
+  .oneline{font-size:14px;color:#7c4dd6;font-weight:600;line-height:1.6;margin-bottom:18px}
+  .hook{background:#faf7ff;border-left:3px solid #c9a8f5;border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+  .hook p{font-size:14px;line-height:1.75;color:#4a4358;margin-bottom:9px}
+  .hook p:last-child{margin-bottom:0}
+  .hook b{color:#7c4dd6}
+  .fade{position:relative}
+  .lock{margin-top:14px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#fff 42%);padding-top:26px;text-align:center}
+  .lock .k{font-size:15px;font-weight:700;margin-bottom:8px}
+  .lock .d{font-size:13px;color:#8a8399;line-height:1.7;margin-bottom:16px}
+  .price{font-size:12px;color:#a9a2b8;margin-top:10px}
+  .foot{font-size:11px;color:#b3acc0;text-align:center;line-height:1.7;margin-top:22px}
+  .hidden{display:none}
+  /* ---- 完整报告区 ---- */
+  .rp{background:#fff;border-radius:18px;padding:20px 18px;box-shadow:0 8px 22px rgba(126,94,168,.10);margin:14px 0}
+  .rp h3{font-size:16px;display:flex;align-items:center;gap:7px;margin-bottom:12px}
+  .rp h3::before{content:'';width:4px;height:15px;border-radius:2px;background:linear-gradient(180deg,#a86ef0,#7c4dd6)}
+  .rp p{font-size:14px;line-height:1.8;color:#4a4358}
+  .rp ul{list-style:none}
+  .rp li{font-size:14px;line-height:1.75;color:#4a4358;padding-left:18px;position:relative;margin-bottom:8px}
+  .rp li::before{content:'·';position:absolute;left:6px;top:-1px;font-size:20px;color:#b493ea;font-weight:700}
+  .rp li b{color:#7c4dd6}
+  .rp .bel{background:#faf7ff;border-left:3px solid #c9a8f5;border-radius:0 12px 12px 0;padding:13px 15px;margin-bottom:14px}
+  .rp .bel span{font-size:11px;color:#a9a2b8;display:block;margin-bottom:6px}
+  .rp .bel p{font-size:14px;font-weight:600}
+  .rp .ph{background:#faf7ff;border-radius:12px;padding:12px 14px;margin-bottom:9px;border-left:3px solid #c9a8f5}
+  .rp .ph .t{font-size:12.5px;font-weight:700;color:#7c4dd6;margin-bottom:5px}
+  .rp .ph p{font-size:13.5px;line-height:1.75}
+  .rp table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .rp td{padding:8px 4px;border-bottom:1px solid #f1ebfa;line-height:1.5}
+  .rp td:first-child{font-weight:700;color:#7c4dd6;width:38%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="card">
+
+    <!-- 开始页 -->
+    <div id="start">
+      <span class="badge">社交能量测试 · 10 题</span>
+      <h1>你的社交电量<br>还剩多少？</h1>
+      <p class="sub">每个人耗电的速度、充电的方式都不一样。<br>10 道题，约 60 秒，看看你是哪一种电池。</p>
+      <div style="height:22px"></div>
+      <button class="btn" onclick="start()">开始测试</button>
+      <p class="foot">本测试仅供娱乐与自我觉察，非专业心理诊断</p>
+    </div>
+
+    <!-- 答题页 -->
+    <div id="quiz" class="hidden">
+      <div class="progress"><i id="pbar"></i></div>
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+      <button class="back off" id="backbtn" onclick="back()">← 上一题</button>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="result" class="hidden">
+      <span class="badge">你的结果</span>
+      <div class="type" id="rType"></div>
+      <p class="oneline" id="rOne"></p>
+
+      <div class="dim a">
+        <div class="row"><span>社交耗电速度</span><span id="aVal"></span></div>
+        <div class="bar"><i id="aBar"></i></div>
+      </div>
+      <div class="dim b">
+        <div class="row"><span>人群充电倾向</span><span id="bVal"></span></div>
+        <div class="bar"><i id="bBar"></i></div>
+      </div>
+
+      <div class="hook" id="hooks"></div>
+
+      <div class="fade">
+        <div class="hook" style="border-left-color:#ffd8a8;background:#fff9f0">
+          <p><b>你可能还会遇到…</b></p>
+          <p id="teaser" style="color:#7a6a55"></p>
+        </div>
+
+        <div class="lock" id="paywall">
+          <div class="k">完整报告 · 0.99 元</div>
+          <div class="d">类型画像 · 耗电曲线 · 四条雷区<br>相处说明书 · 充电清单 · 配对速查</div>
+          <button class="btn" onclick="buy()">解锁完整报告</button>
+          <p class="price">付款后自动发货 · 单文件离线可看</p>
+        </div>
+      </div>
+
+      <div id="report" class="hidden"></div>
+
+      <div style="display:flex;gap:12px;margin-top:16px">
+        <button class="btn ghost" style="flex:1" onclick="editAnswer()">← 改答案</button>
+        <button class="btn ghost" style="flex:1" onclick="restart()">再测一次</button>
+      </div>
+      <p class="foot">本测试仅供娱乐与自我觉察，非专业心理诊断</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const OPTS = ['完全不像我', '有点像我', '比较像我', '非常像我'];
+
+/* d: 'A' = 社交耗电速度（越像我越耗电）
+      'B' = 人群充电倾向（越像我越靠人充电） */
+const QS = [
+  { d:'A', t:'聚会进行到一半，我就开始在心里算还有多久散场。' },
+  { d:'B', t:'心里难受的时候，我想找人聊聊，而不是一个人待着。' },
+  { d:'A', t:'一天里说完很多话之后，我需要安静一会儿才想再开口。' },
+  { d:'B', t:'一个人在家待一整天，我会有点慌。' },
+  { d:'A', t:'手机弹出来电或者语音，是认识的人，我也要缓一缓才接。' },
+  { d:'B', t:'心情不好的时候，去热闹的地方转一圈就缓过来了。' },
+  { d:'A', t:'在人多的场合待两个小时，比干一天活还累。' },
+  { d:'B', t:'我充电的方式是约人吃饭、逛街、聊到关门。' },
+  { d:'A', t:'想到明天还要见人，我先轻轻叹一口气。' },
+  { d:'B', t:'独处太久我会觉得空，需要有个人在旁边。' },
+];
+
+const TYPES = {
+  ext: {
+    name: '外放型',
+    sub: '人越多，电越满',
+    one: '热闹对你不是消耗，是充电器。',
+    hooks: [
+      '一个人待久了，你会开始想很多，越待越空。',
+      '你默认别人也喜欢热闹，有时候会把别人约到累。',
+      '你不太敢说「我今天不想见人」，怕别人觉得你冷了。',
+    ],
+    teaser: '你有一个很好用的特点，但也藏着一个容易被误解的地方。',
+    bel: '「一个人待着会没电，跟人待着才开始回血。」',
+    traits: [
+      '<b>人越多越精神</b>：人一多，你话就多，声音也跟着大。',
+      '<b>不怕生</b>：陌生人多的时候你反而不容易困，安静的时候才发慌。',
+      '<b>回血靠现场</b>：跟人吃顿饭、逛个街，电就回来了。',
+    ],
+    mines: [
+      '独自待太久，容易越想越空，然后开始怀疑自己。',
+      '心情不好时你会往外跑，但那时候你要的不是热闹，是一个愿意听你说话的人。',
+      '你不太会拒绝邀约，常常把自己排到没有留白。',
+      '你怕别人觉得你「冷」，所以连想安静一下都不敢说。',
+    ],
+    manual: [
+      '别把你安静一会儿当成生气——你真的只是电低了。',
+      '约你的时候说清楚有谁会来，你会更有兴致。',
+      '你其实很需要有人听你说「热闹之后」的那些话。',
+    ],
+    charge: [
+      '约一个人吃顿饭，别在家待一整天。',
+      '去有人的地方干自己的事：咖啡馆、图书馆。',
+      '打给一个不用解释来龙去脉的人。',
+      '计划里留一个「今天一定要见人」的格子。',
+      '电量低的时候，先出门再想问题，别反着来。',
+    ],
+    match: [
+      ['最舒服', '稳流型 —— 你负责热闹，TA 负责守住边界'],
+      ['最费电', '摇摆型 —— 都在要人，但 TA 要的是你一个人'],
+    ],
+  },
+  steady: {
+    name: '稳流型',
+    sub: '安静的长续航',
+    one: '你不吵不闹，电却撑得很久。',
+    hooks: [
+      '一个人吃饭、一个人看电影，你一点都不觉得有问题。',
+      '你常常是那个「没事，我自己可以」的人。',
+      '别人以为你不需要人，其实你只是不需要很多人。',
+    ],
+    teaser: '你的电很耐用，但耐用有个副作用。',
+    bel: '「我自己待着挺好，人多了我也能待，但待久了会空。」',
+    traits: [
+      '<b>低耗电</b>：热闹不会立刻把你打空，你能撑住。',
+      '<b>自己就能充电</b>：独处久了反而更清醒。',
+      '<b>不需要很多人</b>：一两个熟人就够你撑很久。',
+    ],
+    mines: [
+      '你太能忍，等到想说的时候，已经累到不想说了。',
+      '别人会以为你「不需要人」，于是真的不来问你。',
+      '你不太会主动开口要人陪，怕麻烦别人。',
+      '独处久了会滑进「谁都别找我」的状态，出来就难了。',
+    ],
+    manual: [
+      '别猜你在想什么，直接问一句，你其实愿意说。',
+      '给你留点时间再回复，你能给出更好的答案。',
+      '你不喜欢被安排，但需要有人偶尔主动约你。',
+    ],
+    charge: [
+      '安排一段完整的独处时间，别被消息切碎。',
+      '和一两个人深聊，一个就够。',
+      '不说话地在人旁边待着，也算充电。',
+      '电量低的时候肯开口，一次一句。',
+      '每周留一整天不排事。',
+    ],
+    match: [
+      ['最舒服', '短跑型 —— 你省电，TA 省着用，两个人都爱安静'],
+      ['最费电', '摇摆型 —— TA 一直在要人，你不说话就不算给'],
+    ],
+  },
+  sprint: {
+    name: '短跑型',
+    sub: '一波就打光',
+    one: '社交通勤，短距离冲刺，然后回房慢慢充。',
+    hooks: [
+      '出门前很期待，回来只想摊着不说话。',
+      '你在人堆里能演得很好，但演完要关机。',
+      '你最舒服的休息，是「谁也别找我」。',
+    ],
+    teaser: '你有个特别容易被误会的地方。',
+    bel: '「我能出去，但我得留一整个晚上给自己。」',
+    traits: [
+      '<b>上场很行</b>：该说话的时候你一点不差，撑得住场面。',
+      '<b>下场的代价大</b>：回来要很久才缓过劲。',
+      '<b>靠独处回血</b>：安静的时候，你才变回自己。',
+    ],
+    mines: [
+      '硬撑着社交，回家会对所有人（包括自己）发脾气。',
+      '你不说累，别人就一直以为你还能再撑一场。',
+      '独处不回去的时候，你会开始躲消息、躲人。',
+      '你常常「答应得很快，后悔得很早」。',
+    ],
+    manual: [
+      '约完你，给一句「随时可以走」——你会更敢来。',
+      '别在事后追问你怎么不说话，你只是电用完了。',
+      '提前说清楚大概要到几点，比你临时找借口走更好。',
+    ],
+    charge: [
+      '社交之后空出一整段时间，别接着安排下一场。',
+      '一个人走一段路回家，不听手机。',
+      '把「今天不去」说得早一点。',
+      '一周只答应一到两场，剩下的都留白。',
+      '充电的时候真的关机，别偷偷刷手机。',
+    ],
+    match: [
+      ['最舒服', '稳流型 —— 互不打扰，还能各自安好'],
+      ['最费电', '外放型 —— TA 越热闹，你越想回家'],
+    ],
+  },
+  swing: {
+    name: '摇摆型',
+    sub: '一边累，一边还要人',
+    one: '你耗得快，却只能靠人续。',
+    hooks: [
+      '你既怕人太多，又怕一个人待着。',
+      '你找人聊完会好一阵，但聊的过程中也很累。',
+      '你需要人，只是不需要那么多、那么久。',
+    ],
+    teaser: '你这种最容易被说成「矛盾」，其实有个准确的解释。',
+    bel: '「我需要人，但需要的量很少——少到我自己都讲不清。」',
+    traits: [
+      '<b>耗电快</b>：人一多，你很快就僵了。',
+      '<b>又必须有人在</b>：真一个人待着，你又撑不住。',
+      '<b>要的是小而近</b>：一两个人、说几句真话，就够了。',
+    ],
+    mines: [
+      '你把「自己需要人」当成麻烦别人的证据。',
+      '人太多的时候你会硬撑，之后直接消失几天。',
+      '你怕对方冷淡，所以宁可自己先累着也不说累。',
+      '一个人待着会乱想，然后更不敢联系任何人。',
+    ],
+    manual: [
+      '不要一群人一起约你，一对一，你才放得开。',
+      '你会说「没事」，但你其实在等人多问一句。',
+      '聊一半就想走，不是不喜欢你，是电用完了。',
+    ],
+    charge: [
+      '找一个固定的人，只跟 TA 说真话。',
+      '不必出门，安静地一起待着也算充电。',
+      '把「我有点累，先撤」练成一句可以随时说的话。',
+      '累了先停，别等到撑不住才消失。',
+      '每次只找一个人，别一下约一群。',
+    ],
+    match: [
+      ['最舒服', '外放型 —— TA 会主动拉着你，你正好需要人'],
+      ['最费电', '短跑型 —— 你想找人说，TA 只想安静'],
+    ],
+  },
+};
+
+function buildReport(key){
+  const d = TYPES[key];
+  return `
+    <div class="rp">
+      <h3>你的画像</h3>
+      <div class="bel"><span>你的核心信念</span><p>${d.bel}</p></div>
+      <ul>${d.traits.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>
+    <div class="rp">
+      <h3>四条雷区</h3>
+      <ul>${d.mines.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>
+    <div class="rp">
+      <h3>别人怎么和你相处</h3>
+      ${d.manual.map(x=>`<div class="ph"><p>${x}</p></div>`).join('')}
+    </div>
+    <div class="rp">
+      <h3>充电清单</h3>
+      <ul>${d.charge.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>
+    <div class="rp">
+      <h3>配对速查</h3>
+      <table>${d.match.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+    </div>`;
+}
+
+let idx = 0, scoreA = 0, scoreB = 0;
+const answers = [];
+
+function start(){
+  idx = 0; scoreA = 0; scoreB = 0; answers.length = 0;
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+
+function render(){
+  const q = QS[idx];
+  document.getElementById('qnum').textContent = `Q${idx+1} / ${QS.length}`;
+  document.getElementById('qtext').textContent = q.t;
+  document.getElementById('pbar').style.width = (idx / QS.length * 100) + '%';
+  const box = document.getElementById('opts');
+  box.innerHTML = '';
+  OPTS.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt' + (answers[idx] === i ? ' sel' : '');
+    b.textContent = o;
+    b.onclick = () => pick(i);
+    box.appendChild(b);
+  });
+  document.getElementById('backbtn').classList.toggle('off', idx === 0);
+}
+
+function recount(){
+  let a = 0, b = 0;
+  for (let i = 0; i < answers.length; i++){
+    if (answers[i] == null) continue;
+    if (QS[i].d === 'A') a += answers[i]; else b += answers[i];
+  }
+  scoreA = a; scoreB = b;
+}
+
+function pick(v){
+  answers[idx] = v;
+  recount();
+  idx++;
+  if (idx < QS.length) render(); else showResult();
+}
+
+function back(){
+  if (idx <= 0) return;
+  idx--;
+  answers.length = idx + 1;
+  recount();
+  render();
+}
+
+function editAnswer(){
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  idx = QS.length - 1;
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showResult(){
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+
+  const pa = Math.round(scoreA / 15 * 100), pb = Math.round(scoreB / 15 * 100);
+  const hiA = pa >= 50, hiB = pb >= 50;
+  const key = (!hiA && !hiB) ? 'steady' : (!hiA && hiB) ? 'ext' : (hiA && !hiB) ? 'sprint' : 'swing';
+  const t = TYPES[key];
+  window.__type = key;
+
+  document.getElementById('rType').textContent = t.name + ' · ' + t.sub;
+  document.getElementById('rOne').textContent = t.one;
+  document.getElementById('aVal').textContent = pa + '%';
+  document.getElementById('bVal').textContent = pb + '%';
+  setTimeout(()=>{
+    document.getElementById('aBar').style.width = pa + '%';
+    document.getElementById('bBar').style.width = pb + '%';
+  }, 60);
+
+  document.getElementById('hooks').innerHTML = t.hooks.map(h=>`<p>${h}</p>`).join('');
+  document.getElementById('teaser').textContent = t.teaser;
+
+  const isFree = (STAGE === 'free');
+  document.getElementById('report').classList.toggle('hidden', !isFree);
+  document.getElementById('paywall').classList.toggle('hidden', isFree);
+  if (isFree) {
+    document.getElementById('report').innerHTML = buildReport(key);
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---- 阶段开关 ----
+   'free' = 免费期：完整报告直接摊开；'sale' = 售卖期：收起报告、只露 0.99 付费位 */
+const STAGE = 'free';
+
+function buy(){
+  alert('在主页「个人商店」下单，0.99 元，付款后自动发货完整报告。');
+}
+
+function restart(){
+  idx = 0; scoreA = 0; scoreB = 0; answers.length = 0;
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('start').classList.remove('hidden');
+  window.scrollTo({top:0});
+}
+</script>
+</body>
+</html>
