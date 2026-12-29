@@ -244,8 +244,18 @@ function showResult(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+/* ---- 阶段开关 ----
+   'free' = 拓展功能预告期（还没开售卖，按钮指向笔记里的完整报告）
+   'sale' = 正式售卖期（按钮指向主页个人商店）
+   上线第 4 篇笔记时把这里改成 'sale' 即可。 */
+const STAGE = 'free';
+
 function buy(){
-  alert('在主页「个人商店」下单，0.99 元，付款后自动发货完整报告。');
+  if (STAGE === 'free') {
+    alert('这一版的完整报告，我已经贴在笔记的图里了（第 5 张往后）。\n\n想带走离线版、随时翻，2.0 上线后会放开——就在这几天。');
+  } else {
+    alert('在主页「个人商店」下单，0.99 元，付款后自动发货完整报告。');
+  }
 }
 
 function restart(){
