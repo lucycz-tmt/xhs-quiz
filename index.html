@@ -41,6 +41,11 @@
     font-family:inherit;color:#3b3547;cursor:pointer;transition:.15s;
   }
   .opt:active{background:#f1e8ff;border-color:#c9a8f5}
+  .opt.sel{background:#f1e8ff;border-color:#b493ea;font-weight:700;color:#7c4dd6}
+  .back{margin-top:6px;background:none;border:none;font-family:inherit;font-size:13px;
+    color:#a9a2b8;padding:12px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .back:active{color:#7c4dd6}
+  .back.off{visibility:hidden}
   .dim{margin:16px 0 8px}
   .dim .row{display:flex;justify-content:space-between;font-size:13px;color:#6b6379;margin-bottom:6px}
   .dim .bar{height:9px;background:#f0ebfa;border-radius:6px;overflow:hidden}
@@ -105,6 +110,7 @@
       <div class="qnum" id="qnum"></div>
       <div class="qtext" id="qtext"></div>
       <div id="opts"></div>
+      <button class="back off" id="backbtn" onclick="back()">← 上一题</button>
     </div>
 
     <!-- 结果页 -->
@@ -144,7 +150,10 @@
       <div id="report" class="hidden"></div>
       <div id="freeNote" class="freenote hidden"></div>
 
-      <button class="btn ghost" style="margin-top:16px" onclick="restart()">再测一次</button>
+      <div style="display:flex;gap:12px;margin-top:16px">
+        <button class="btn ghost" style="flex:1" onclick="editAnswer()">← 改答案</button>
+        <button class="btn ghost" style="flex:1" onclick="restart()">再测一次</button>
+      </div>
       <p class="foot">本测试仅供娱乐与自我觉察，非专业心理诊断</p>
     </div>
 
@@ -341,8 +350,11 @@ function buildReport(key){
 }
 
 let idx = 0, scoreA = 0, scoreB = 0;
+const answers = [];   /* 每题选了什么，用来支持「上一题」和重算 */
 
 function start(){
+  idx = 0; scoreA = 0; scoreB = 0; answers.length = 0;
+  document.getElementById('result').classList.add('hidden');
   document.getElementById('start').classList.add('hidden');
   document.getElementById('quiz').classList.remove('hidden');
   render();
@@ -357,17 +369,47 @@ function render(){
   box.innerHTML = '';
   OPTS.forEach((o,i)=>{
     const b = document.createElement('button');
-    b.className = 'opt';
+    b.className = 'opt' + (answers[idx] === i ? ' sel' : '');   /* 回退时标出上次的选择 */
     b.textContent = o;
     b.onclick = () => pick(i);
     box.appendChild(b);
   });
+  document.getElementById('backbtn').classList.toggle('off', idx === 0);
+}
+
+/* 从 answers 重算两个维度 —— 回退/改答后分数不会算错 */
+function recount(){
+  let a = 0, b = 0;
+  for (let i = 0; i < answers.length; i++){
+    if (answers[i] == null) continue;
+    if (QS[i].d === 'A') a += answers[i]; else b += answers[i];
+  }
+  scoreA = a; scoreB = b;
 }
 
 function pick(v){
-  if (QS[idx].d === 'A') scoreA += v; else scoreB += v;
+  answers[idx] = v;
+  recount();
   idx++;
   if (idx < QS.length) render(); else showResult();
+}
+
+/* 上一题：保留已选项，回去可以改 */
+function back(){
+  if (idx <= 0) return;
+  idx--;
+  answers.length = idx + 1;
+  recount();
+  render();
+}
+
+/* 结果页 → 回去改第 12 题 */
+function editAnswer(){
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  idx = QS.length - 1;
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function showResult(){
@@ -421,7 +463,7 @@ function buy(){
 }
 
 function restart(){
-  idx = 0; scoreA = 0; scoreB = 0;
+  idx = 0; scoreA = 0; scoreB = 0; answers.length = 0;
   document.getElementById('result').classList.add('hidden');
   document.getElementById('start').classList.remove('hidden');
   window.scrollTo({top:0});
