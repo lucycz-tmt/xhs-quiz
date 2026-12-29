@@ -63,6 +63,26 @@
   .price{font-size:12px;color:#a9a2b8;margin-top:10px}
   .foot{font-size:11px;color:#b3acc0;text-align:center;line-height:1.7;margin-top:22px}
   .hidden{display:none}
+  /* ---- 完整报告区 ---- */
+  .rp{background:#fff;border-radius:18px;padding:20px 18px;box-shadow:0 8px 22px rgba(126,94,168,.10);margin:14px 0}
+  .rp h3{font-size:16px;display:flex;align-items:center;gap:7px;margin-bottom:12px}
+  .rp h3::before{content:'';width:4px;height:15px;border-radius:2px;background:linear-gradient(180deg,#a86ef0,#7c4dd6)}
+  .rp p{font-size:14px;line-height:1.8;color:#4a4358}
+  .rp ul{list-style:none}
+  .rp li{font-size:14px;line-height:1.75;color:#4a4358;padding-left:18px;position:relative;margin-bottom:8px}
+  .rp li::before{content:'·';position:absolute;left:6px;top:-1px;font-size:20px;color:#b493ea;font-weight:700}
+  .rp li b{color:#7c4dd6}
+  .rp .bel{background:#faf7ff;border-left:3px solid #c9a8f5;border-radius:0 12px 12px 0;padding:13px 15px;margin-bottom:14px}
+  .rp .bel span{font-size:11px;color:#a9a2b8;display:block;margin-bottom:6px}
+  .rp .bel p{font-size:14px;font-weight:600}
+  .rp .ph{background:#faf7ff;border-radius:12px;padding:12px 14px;margin-bottom:9px;border-left:3px solid #c9a8f5}
+  .rp .ph .t{font-size:12.5px;font-weight:700;color:#7c4dd6;margin-bottom:5px}
+  .rp .ph p{font-size:13.5px;line-height:1.75}
+  .rp table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .rp td{padding:8px 4px;border-bottom:1px solid #f1ebfa;line-height:1.5}
+  .rp td:first-child{font-weight:700;color:#7c4dd6;width:38%}
+  .freenote{background:#f0f7ff;border-left:3px solid #9ecbff;border-radius:0 12px 12px 0;padding:13px 15px;margin:14px 0;font-size:13px;line-height:1.7;color:#4a6a8a}
+  .freenote b{color:#3f7fc4}
 </style>
 </head>
 <body>
@@ -109,7 +129,7 @@
           <p><b>你可能还会遇到…</b></p>
           <p id="teaser" style="color:#7a6a52"></p>
         </div>
-        <div class="lock">
+        <div class="lock" id="paywall">
           <div class="k">完整报告 · 0.99 元</div>
           <div class="d">
             你的类型深度画像（核心信念 + 3 个典型表现）<br>
@@ -120,6 +140,9 @@
           <p class="price">付款后自动发货 · 单文件离线可看</p>
         </div>
       </div>
+
+      <div id="report" class="hidden"></div>
+      <div id="freeNote" class="freenote hidden"></div>
 
       <button class="btn ghost" style="margin-top:16px" onclick="restart()">再测一次</button>
       <p class="foot">本测试仅供娱乐与自我觉察，非专业心理诊断</p>
@@ -189,6 +212,134 @@ const TYPES = {
   }
 };
 
+/* ---------- 完整报告数据（四型） ---------- */
+const REPORT = {
+  secure: {
+    belief:'「我值得被爱，也相信对方会留下。」这是四种里最松弛的底色——不是你没受过伤，而是你敢再试一次。',
+    traits:[
+      '<b>能开口</b>：需要什么会说，不靠试探和暗示。',
+      '<b>能容纳</b>：对方忙、冷淡、要空间，你不会立刻解读成不爱。',
+      '<b>能修复</b>：吵架之后你更想解决问题，而不是赢。'
+    ],
+    traps:[
+      '容易把「稳定」当「理所当然」，慢慢停止表达在意。',
+      '遇到高焦虑或高回避的伴侣时，容易被反复试探耗到疲惫。',
+      '习惯当关系里的「大人」，把委屈咽下去，直到某天突然爆发。',
+      '在冲突里退让太多，被对方误读成「你其实无所谓」。'
+    ],
+    howto:[
+      '你不需要被反复安抚，但需要<b>真话</b>——敷衍你会立刻感觉到。',
+      '直接说出你的需求，你听得进去，也乐意配合。',
+      '别把「你懂事」当筹码，去消耗那份稳定。',
+      '你愿意当承重墙，但承重墙也需要被问一句「累不累」。'
+    ],
+    practice:[
+      {t:'第 1–7 天 · 看见', d:'每天记一件「对方在意我」的小事，一句话就好。你要练的不是发现不爱，而是别漏掉爱。'},
+      {t:'第 8–14 天 · 说出来', d:'每天提一个真实的小需求（「今晚想陪你聊聊」），不铺垫、不解释、不道歉。'},
+      {t:'第 15–21 天 · 接住', d:'被拒绝一次也不撤回，练习「被说不」之后关系依然完整的感觉。'}
+    ]
+  },
+  anxious: {
+    belief:'「我必须一直确认，才不会被丢下。」你的雷达不是多余，它只是开得太灵敏了。',
+    traits:[
+      '<b>高觉察</b>：对方的语气、表情、回消息速度，你都能听出十层意思。',
+      '<b>敢靠近</b>：你是关系里最先付出的那一方，也最愿意主动。',
+      '<b>易过载</b>：不确定感一上来，你会用反复追问来换安心——而追问本身又是压力。'
+    ],
+    traps:[
+      '把「秒回」当安全感的唯一来源，对方一慢就开始自我否定。',
+      '用试探代替提问（「你是不是觉得我烦？」），让对方猜谜。',
+      '在情绪峰值发长段消息，事后后悔又不敢删。',
+      '容易爱上回避型——最舍不得的，往往是最不给回应的那种人。'
+    ],
+    howto:[
+      '<b>提前报备</b>胜过事后解释：一句「我今天要忙到八点」就能救一整天。',
+      '别用沉默回应你的焦虑——冷处理等于往火里加油。',
+      '给你确定的语言：「我不会走」比「你别多想」有用一百倍。',
+      '你的追问要的是抱抱，不是答案——先给抱抱。'
+    ],
+    practice:[
+      {t:'第 1–7 天 · 延迟', d:'想发第三条追问之前，强制等 20 分钟。把想说的话先写在备忘录里，20 分钟后再决定要不要发。'},
+      {t:'第 8–14 天 · 直说', d:'把「你是不是不爱我了」换成「我现在有点不安，能不能抱我一下」。'},
+      {t:'第 15–21 天 · 自稳', d:'每天做一件与伴侣无关、但让你觉得自己很好的事。安全感要先自己有一点库存。'}
+    ]
+  },
+  avoidant: {
+    belief:'「靠自己最安全。」你不是冷，你只是很早就学会了不用别人。',
+    traits:[
+      '<b>自给自足</b>：情绪、压力、麻烦，你都习惯自己扛。',
+      '<b>边界清晰</b>：你需要独处，也尊重别人的空间。',
+      '<b>怕被困住</b>：关系一旦变「必须」，你的第一反应是找出口。'
+    ],
+    traps:[
+      '用「我需要空间」当逃避的工具，而不是真去缓缓。',
+      '亲密后总想抽离——不是不爱，是太强烈了，你会慌。',
+      '从不提要求，也从不承认脆弱，让对方觉得「你不需要我」。',
+      '挑人时就挑「不可能长期」的，因为预判失败就不会被伤。'
+    ],
+    howto:[
+      '给你空间，但别断线——「我在这儿，你想说了再聊」是最有效的话。',
+      '别逼你当场表态，你说「我需要想想」通常是真的在想。',
+      '不追着问情绪，改为并肩做点事（一起散步、做饭）。',
+      '你偶尔主动一次，对对方的意义远超过你以为。'
+    ],
+    practice:[
+      {t:'第 1–7 天 · 说一句', d:'每天说一件自己的真实感受（哪怕只是「今天有点累」），不解释原因，说完就过。'},
+      {t:'第 8–14 天 · 要一次', d:'请对方帮一个小忙。你会惊讶地发现，被需要的人反而更开心。'},
+      {t:'第 15–21 天 · 留一次', d:'想抽离的那一瞬间，改成「我晚点找你」，而不是消失。练习有交代的退场。'}
+    ]
+  },
+  fearful: {
+    belief:'「我想要爱，但我不信爱能安全。」你是四种类型里最累的一种——因为你同时在推和拉。',
+    traits:[
+      '<b>又渴望又警惕</b>：你会先靠近，然后在最亲密的时候突然想跑。',
+      '<b>情绪起伏大</b>：同一个人，今天让你安心，明天让你恐惧。',
+      '<b>自我怀疑</b>：你常想「我这样是不是很难被爱」。'
+    ],
+    traps:[
+      '用反复试探确认对方会不会也离开你——直到真的把对方推走。',
+      '在「全靠上去」和「立刻断掉」之间来回跳，中间没有灰度。',
+      '把旧的伤痛套在新的人身上，替对方回答他还没说过的话。',
+      '把「不安」当事实，而不是当情绪。'
+    ],
+    howto:[
+      '<b>可预期</b>最重要：说的事做到，日程有变化提前说。',
+      '在你抽离的时候不追、也不消失——保持稳定的存在。',
+      '别用「你又来了」评判你，你在里面已经很努力。',
+      '多给具体的肯定：「你刚刚直接说出想法，我很喜欢」，比「我爱你」更管用。'
+    ],
+    practice:[
+      {t:'第 1–7 天 · 区分', d:'每次不安上来，先写一句：「发生的事实是 ___，我的感觉是 ___。」把两件事分开写。'},
+      {t:'第 8–14 天 · 不动身', d:'想逃的那天，什么都不做，只把「我想跑」说出来。忍住不消失，就是进步。'},
+      {t:'第 15–21 天 · 要一次', d:'挑一个最安全的人（朋友也算），练习完整地说一次「我现在需要你」。'}
+    ]
+  }
+};
+
+const PAIRS = [
+  ['安全 × 任何', '最省力的组合，安全型基本能承接另外三型'],
+  ['焦虑 × 回避', '最常见也最消耗：越追越退，越退越追'],
+  ['焦虑 × 焦虑', '情绪放大，都不冷静，但彼此最懂那种不安'],
+  ['回避 × 回避', '太平淡，容易变成两个室友'],
+  ['恐惧 × 安全', '最有可能被修复的组合，前提是安全型有耐心']
+];
+
+function buildReport(key){
+  const r = REPORT[key];
+  const li = a => a.map(x => '<li>' + x + '</li>').join('');
+  const ph = a => a.map(x => '<div class="ph"><div class="t">' + x.t + '</div><p>' + x.d + '</p></div>').join('');
+  return '' +
+    '<div class="rp"><h3>你的画像</h3>' +
+      '<div class="bel"><span>核心信念</span><p>' + r.belief + '</p></div>' +
+      '<ul>' + li(r.traits) + '</ul></div>' +
+    '<div class="rp"><h3>你的四条雷区</h3><ul>' + li(r.traps) + '</ul></div>' +
+    '<div class="rp"><h3>对方怎么和你相处</h3><ul>' + li(r.howto) + '</ul></div>' +
+    '<div class="rp"><h3>21 天小练习</h3>' + ph(r.practice) + '</div>' +
+    '<div class="rp"><h3>四型配对速查</h3><table>' +
+      PAIRS.map(p => '<tr><td>' + p[0] + '</td><td>' + p[1] + '</td></tr>').join('') +
+    '</table></div>';
+}
+
 let idx = 0, scoreA = 0, scoreB = 0;
 
 function start(){
@@ -241,18 +392,29 @@ function showResult(){
 
   document.getElementById('hooks').innerHTML = t.hooks.map(h=>`<p>${h}</p>`).join('');
   document.getElementById('teaser').textContent = t.teaser;
+
+  // 阶段控制：免费期直接把完整报告摊开；售卖期收起报告、只露付费位
+  const isFree = (STAGE === 'free');
+  document.getElementById('report').classList.toggle('hidden', !isFree);
+  document.getElementById('freeNote').classList.toggle('hidden', !isFree);
+  document.getElementById('paywall').classList.toggle('hidden', isFree);
+  if (isFree) {
+    document.getElementById('report').innerHTML = buildReport(key);
+    document.getElementById('freeNote').innerHTML =
+      '这一版的 <b>完整报告是免费开放的</b>。2.0 上线后会收起来、做成可带走的离线版。觉得有用，回来告诉我一声就行。';
+  }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 /* ---- 阶段开关 ----
-   'free' = 拓展功能预告期（还没开售卖，按钮指向笔记里的完整报告）
-   'sale' = 正式售卖期（按钮指向主页个人商店）
-   上线第 4 篇笔记时把这里改成 'sale' 即可。 */
+   'free' = 免费期：完整报告直接摊开给读者看，付费位隐藏
+   'sale' = 售卖期：收起完整报告，只露「0.99 解锁」付费位
+   上线第 4 篇（2.0）时把这里改成 'sale' 即可。 */
 const STAGE = 'free';
 
 function buy(){
   if (STAGE === 'free') {
-    alert('这一版的完整报告，我已经贴在笔记的图里了（第 5 张往后）。\n\n想带走离线版、随时翻，2.0 上线后会放开——就在这几天。');
+    alert('这一版完整报告已经免费开放了，翻到下面就能看。\n\n2.0 会做成可带走的离线版，到时候再收费。');
   } else {
     alert('在主页「个人商店」下单，0.99 元，付款后自动发货完整报告。');
   }
