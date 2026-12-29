@@ -86,8 +86,6 @@
   .rp table{width:100%;border-collapse:collapse;font-size:12.5px}
   .rp td{padding:8px 4px;border-bottom:1px solid #f1ebfa;line-height:1.5}
   .rp td:first-child{font-weight:700;color:#7c4dd6;width:38%}
-  .freenote{background:#f0f7ff;border-left:3px solid #9ecbff;border-radius:0 12px 12px 0;padding:13px 15px;margin:14px 0;font-size:13px;line-height:1.7;color:#4a6a8a}
-  .freenote b{color:#3f7fc4}
 </style>
 </head>
 <body>
@@ -148,7 +146,6 @@
       </div>
 
       <div id="report" class="hidden"></div>
-      <div id="freeNote" class="freenote hidden"></div>
 
       <div style="display:flex;gap:12px;margin-top:16px">
         <button class="btn ghost" style="flex:1" onclick="editAnswer()">← 改答案</button>
@@ -183,9 +180,9 @@ const TYPES = {
     name:'安全型 · 稳稳的港湾',
     one:'能靠近，也能放手——你大概是关系里最不容易崩的那个人。',
     hooks:[
-      '<b>大概率是真的：</b>你相信"对方暂时没回消息"多半只是忙，而不是不爱了。',
-      '<b>大概率是真的：</b>你既能开口说需求，也能接受对方说"让我自己待会儿"。',
-      '<b>大概率是真的：</b>你不靠反复确认来换安全感。'
+      '你相信"对方暂时没回消息"多半只是忙，而不是不爱了。',
+      '你既能开口说需求，也能接受对方说"让我自己待会儿"。',
+      '你不靠反复确认来换安全感。'
     ],
     teaser:'但安全型也有自己的盲区：你可能容易忽略"对方其实在求救"的细微信号，也可能在冲突里习惯性退让。'
   },
@@ -193,9 +190,9 @@ const TYPES = {
     name:'焦虑型 · 过度灵敏的雷达',
     one:'你不是在闹，你的雷达只是太灵敏了。',
     hooks:[
-      '<b>大概率是真的：</b>对方一条消息没回，你已经把最坏的可能想过一遍。',
-      '<b>大概率是真的：</b>你嘴上说"没关系"，心里在等一个解释。',
-      '<b>大概率是真的：</b>你越在乎，越容易问出那句"你到底还喜不喜欢我"。'
+      '对方一条消息没回，你已经把最坏的可能想过一遍。',
+      '你嘴上说"没关系"，心里在等一个解释。',
+      '你越在乎，越容易问出那句"你到底还喜不喜欢我"。'
     ],
     teaser:'你身上有一种特别的矛盾：越怕失去，越容易用力过猛；而用力过猛，往往又把对方推远。'
   },
@@ -203,9 +200,9 @@ const TYPES = {
     name:'回避型 · 一个人才最安全',
     one:'你不是不需要爱，你只是不敢先伸手。',
     hooks:[
-      '<b>大概率是真的：</b>关系越认真，你越想给自己留一条退路。',
-      '<b>大概率是真的：</b>你更习惯自己消化情绪，而不是说给对方听。',
-      '<b>大概率是真的：</b>有人对你好，你会先想"我要还什么"。'
+      '关系越认真，你越想给自己留一条退路。',
+      '你更习惯自己消化情绪，而不是说给对方听。',
+      '有人对你好，你会先想"我要还什么"。'
     ],
     teaser:'你身上有一种特别的矛盾：想被懂，又怕被看穿；想被靠近，又怕被绑住。'
   },
@@ -213,9 +210,9 @@ const TYPES = {
     name:'恐惧型 · 靠近就想逃',
     one:'一半想被抱住，一半想转身跑掉。',
     hooks:[
-      '<b>大概率是真的：</b>你既渴望亲密，又总在亲密里感到不安。',
-      '<b>大概率是真的：</b>你会主动靠近，然后突然开始找理由拉开距离。',
-      '<b>大概率是真的：</b>你怀疑对方的好，也怀疑自己值不值得被爱。'
+      '你既渴望亲密，又总在亲密里感到不安。',
+      '你会主动靠近，然后突然开始找理由拉开距离。',
+      '你怀疑对方的好，也怀疑自己值不值得被爱。'
     ],
     teaser:'你身上有一种特别的矛盾：每一次靠近都像在冒险，所以你既不敢全给，也不肯全退。'
   }
@@ -438,12 +435,9 @@ function showResult(){
   // 阶段控制：免费期直接把完整报告摊开；售卖期收起报告、只露付费位
   const isFree = (STAGE === 'free');
   document.getElementById('report').classList.toggle('hidden', !isFree);
-  document.getElementById('freeNote').classList.toggle('hidden', !isFree);
   document.getElementById('paywall').classList.toggle('hidden', isFree);
   if (isFree) {
     document.getElementById('report').innerHTML = buildReport(key);
-    document.getElementById('freeNote').innerHTML =
-      '这一版的 <b>完整报告是免费开放的</b>。2.0 上线后会收起来、做成可带走的离线版。觉得有用，回来告诉我一声就行。';
   }
   window.scrollTo({top:0,behavior:'smooth'});
 }
