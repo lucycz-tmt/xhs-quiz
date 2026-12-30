@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>你的新年 flag 体质</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(760px 460px at 8% -6%,#ffe4f0 0%,transparent 62%),
+      radial-gradient(700px 430px at 102% 4%,#e3eaff 0%,transparent 60%),
+      linear-gradient(170deg,#fdf8fc 0%,#f4eeff 52%,#eef3ff 100%);
+    min-height:100vh;color:#2b2733;padding:22px 16px 46px;
+    display:flex;align-items:flex-start;justify-content:center;overflow-x:hidden;
+  }
+  .blob{position:fixed;border-radius:50%;filter:blur(58px);opacity:.5;pointer-events:none;z-index:0;
+    animation:float 14s ease-in-out infinite}
+  .b1{width:230px;height:230px;background:#ffd3e6;top:-70px;left:-60px}
+  .b2{width:260px;height:260px;background:#d6e2ff;bottom:-90px;right:-80px;animation-delay:-7s}
+  @keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(14px,18px,0) scale(1.08)}}
+  .wrap{width:100%;max-width:420px;position:relative;z-index:1}
+  .card{
+    background:linear-gradient(180deg,#ffffff 0%,#ffffff 62%,#fbf8ff 100%);
+    border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:26px 22px;
+    box-shadow:0 20px 54px rgba(124,77,214,.15),0 2px 6px rgba(124,77,214,.05);
+  }
+  h1{font-size:23px;line-height:1.34;letter-spacing:-.4px;font-weight:800;
+    background:linear-gradient(118deg,#33224f 0%,#6d3fd0 62%,#b455d8 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:13px;color:#8a8399;margin-top:10px;line-height:1.7}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;margin-bottom:14px;
+    background:linear-gradient(135deg,#f4ecff,#ffe8f3);color:#7c4dd6;
+    font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;
+    border:1px solid #e9dcff;letter-spacing:.3px
+  }
+  .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#a86ef0;flex:0 0 auto;
+    box-shadow:0 0 0 3px rgba(168,110,240,.16);animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(168,110,240,.16)}50%{box-shadow:0 0 0 7px rgba(168,110,240,0)}}
+  .btn{
+    position:relative;overflow:hidden;display:block;width:100%;border:0;border-radius:16px;padding:16px;
+    font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;letter-spacing:.2px;
+    background:linear-gradient(135deg,#a78bfa 0%,#7c3aed 55%,#c026d3 100%);color:#fff;
+    box-shadow:0 12px 26px rgba(124,58,237,.32);
+  }
+  .btn::after{content:'';position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 72%);
+    transform:translateX(-130%);animation:sheen 4.2s ease-in-out infinite}
+  @keyframes sheen{0%,62%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
+  .btn:active{transform:translateY(1px) scale(.995);box-shadow:0 6px 14px rgba(124,58,237,.3)}
+  .btn.ghost{background:#f4f0fb;color:#7c4dd6;box-shadow:none;border:1px solid #e8dcff}
+  .btn.ghost::after{display:none}
+  .progress{height:8px;background:#efe9f8;border-radius:99px;overflow:hidden;margin-bottom:18px;
+    box-shadow:inset 0 1px 2px rgba(124,77,214,.09)}
+  .progress i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#f0abfc,#a78bfa 45%,#7c3aed);
+    box-shadow:0 0 12px rgba(167,139,250,.55);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+  .qnum{display:inline-block;background:#f5f0ff;color:#7c4dd6;font-size:11px;font-weight:700;
+    padding:5px 11px;border-radius:999px;letter-spacing:.6px;margin-bottom:14px}
+  .qtext{font-size:19px;line-height:1.55;font-weight:700;margin-bottom:20px;min-height:56px;letter-spacing:-.2px}
+  .opt{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    border:1.5px solid #eee7f9;background:#fff;border-radius:15px;padding:15px 16px;margin-bottom:11px;
+    font-size:15px;font-family:inherit;color:#3b3547;cursor:pointer;transition:.16s;
+    box-shadow:0 2px 8px rgba(124,77,214,.05);
+  }
+  .opt::before{content:'';width:17px;height:17px;border-radius:50%;flex:0 0 auto;
+    border:2px solid #ded4f2;background:#fff;transition:.16s}
+  .opt:active{background:#faf6ff;border-color:#d3c1f7}
+  .opt.sel{border-color:#a78bfa;background:linear-gradient(135deg,#f7f1ff,#fdf2fb);
+    font-weight:700;color:#5b34b5;box-shadow:0 10px 22px rgba(124,58,237,.14)}
+  .opt.sel::before{background:#7c3aed;border-color:#7c3aed;box-shadow:inset 0 0 0 3px #fff}
+  .back{margin-top:6px;background:none;border:none;font-family:inherit;font-size:13px;
+    color:#a9a2b8;padding:12px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .back:active{color:#7c4dd6}
+  .back.off{visibility:hidden}
+  .dim{margin:18px 0 4px}
+  .dim .row{display:flex;justify-content:space-between;font-size:12.5px;color:#6b6379;margin-bottom:7px}
+  .dim .row span:last-child{font-weight:800;color:#4a3a6b}
+  .dim .bar{height:12px;background:#f1ecfa;border-radius:99px;overflow:hidden;
+    box-shadow:inset 0 1px 2px rgba(124,77,214,.08)}
+  .dim .bar i{display:block;height:100%;width:0;border-radius:99px;
+    transition:width .85s cubic-bezier(.2,.8,.2,1)}
+  .a i{background:linear-gradient(90deg,#ffb3cc,#ff5f96);box-shadow:0 0 12px rgba(255,95,150,.45)}
+  .b i{background:linear-gradient(90deg,#a9d4ff,#4c8dfb);box-shadow:0 0 12px rgba(76,141,251,.4)}
+  .type{font-size:29px;font-weight:900;letter-spacing:-.8px;margin:8px 0 6px;line-height:1.25;
+    background:linear-gradient(118deg,#5b21b6,#9333ea 55%,#db2777);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .oneline{font-size:14px;color:#7c4dd6;font-weight:700;line-height:1.65;margin-bottom:20px;
+    padding-left:12px;border-left:3px solid #ddd0fb}
+  #hooks{counter-reset:h}
+  .hook{background:linear-gradient(180deg,#faf7ff,#fff);border:1px solid #ece2fb;
+    border-radius:16px;padding:15px 16px;margin:14px 0}
+  .hook p{font-size:14px;line-height:1.72;color:#4a4358;margin-bottom:10px}
+  .hook p:last-child{margin-bottom:0}
+  .hook b{color:#7c4dd6}
+  #hooks p{counter-increment:h;position:relative;padding-left:28px}
+  #hooks p::before{content:counter(h);position:absolute;left:0;top:2px;width:19px;height:19px;
+    border-radius:50%;background:#eee1ff;color:#7c3aed;font-size:11px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;line-height:1}
+  .fade{position:relative}
+  .lock{margin-top:16px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#fff 40%);
+    padding-top:28px;text-align:center}
+  .lock .k{font-size:15px;font-weight:800;margin-bottom:8px}
+  .lock .d{font-size:13px;color:#8a8399;line-height:1.75;margin-bottom:16px}
+  .price{font-size:12px;color:#a9a2b8;margin-top:10px}
+  .foot{font-size:11px;color:#b3acc0;text-align:center;line-height:1.75;margin-top:24px}
+  .hidden{display:none}
+  /* ---- 完整报告区 ---- */
+  #report{counter-reset:r}
+  .rp{background:#fff;border:1px solid #f2ecfb;border-radius:18px;padding:19px 17px;
+    box-shadow:0 10px 26px rgba(126,94,168,.09);margin:14px 0;position:relative;
+    animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  #report .rp{counter-increment:r}
+  #report .rp:nth-child(2){animation-delay:.06s}
+  #report .rp:nth-child(3){animation-delay:.12s}
+  #report .rp:nth-child(4){animation-delay:.18s}
+  #report .rp:nth-child(5){animation-delay:.24s}
+  .rp h3{font-size:15.5px;display:flex;align-items:center;gap:8px;margin-bottom:12px;font-weight:800}
+  .rp h3::before{content:'';width:4px;height:16px;border-radius:2px;
+    background:linear-gradient(180deg,#a86ef0,#7c4dd6)}
+  #report .rp h3::after{content:counter(r,decimal-leading-zero);margin-left:auto;
+    font-size:11px;font-weight:800;color:#cfc2ea;letter-spacing:1.5px}
+  .rp p{font-size:14px;line-height:1.8;color:#4a4358}
+  .rp ul{list-style:none}
+  .rp li{font-size:14px;line-height:1.75;color:#4a4358;padding-left:18px;position:relative;margin-bottom:8px}
+  .rp li::before{content:'';position:absolute;left:5px;top:9px;width:5px;height:5px;border-radius:50%;
+    background:#c4a8f0}
+  .rp li b{color:#7c4dd6}
+  .rp .bel{background:linear-gradient(135deg,#f8f3ff,#fdf3fb);border-left:3px solid #c9a8f5;
+    border-radius:0 14px 14px 0;padding:13px 15px;margin-bottom:14px}
+  .rp .bel span{font-size:11px;color:#a9a2b8;display:block;margin-bottom:6px;letter-spacing:.4px}
+  .rp .bel p{font-size:14px;font-weight:700}
+  .rp .ph{background:#faf7ff;border-radius:14px;padding:12px 14px;margin-bottom:9px;
+    border-left:3px solid #c9a8f5}
+  .rp .ph .t{font-size:12.5px;font-weight:700;color:#7c4dd6;margin-bottom:5px}
+  .rp .ph p{font-size:13.5px;line-height:1.75}
+  .rp table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .rp td{padding:9px 4px;border-bottom:1px solid #f1ebfa;line-height:1.55}
+  .rp td:first-child{font-weight:800;color:#7c4dd6;width:34%}
+  .rp tr:last-child td{border-bottom:0}
+</style>
+</head>
+<body>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="wrap">
+  <div class="card" id="card">
+
+    <div id="start">
+      <span class="badge">新年 flag 测试 · 10 题</span>
+      <h1>你的新年 flag<br>是什么体质</h1>
+      <p class="sub">每年都立，每年都忘。<br>10 道题，看看你是哪一种立 flag 的人。</p>
+      <div style="height:22px"></div>
+      <button class="btn" onclick="start()">开始测试</button>
+      <p class="foot">本测试仅供娱乐与自我觉察，非专业心理诊断</p>
+    </div>
+
+    <div id="quiz" class="hidden">
+      <div class="progress"><i id="pbar"></i></div>
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+      <button class="back off" id="backbtn" onclick="back()">← 上一题</button>
+    </div>
+
+    <div id="result" class="hidden">
+      <span class="badge">你的结果</span>
+      <div class="type" id="rType"></div>
+      <p class="oneline" id="rOne"></p>
+
+      <div class="dim a">
+        <div class="row"><span>立 flag 的密度</span><span id="aVal"></span></div>
+        <div class="bar"><i id="aBar"></i></div>
+      </div>
+      <div class="dim b">
+        <div class="row"><span>兑现率</span><span id="bVal"></span></div>
+        <div class="bar"><i id="bBar"></i></div>
+      </div>
+
+      <div class="hook" id="hooks"></div>
+
+      <div class="fade">
+        <div class="hook" style="border-left-color:#ffd8a8;background:#fff9f0">
+          <p><b>你可能还会遇到…</b></p>
+          <p id="teaser" style="color:#7a6a55"></p>
+        </div>
+
+        <div class="lock" id="paywall">
+          <div class="k">完整报告 · 0.99 元</div>
+          <div class="d">flag 画像 · 四条雷区 · 相处说明书<br>明年怎么立 · 立 flag 的实用做法 · 配对速查</div>
+          <button class="btn" onclick="buy()">解锁完整报告</button>
+          <p class="price">付款后自动发货 · 单文件离线可看</p>
+        </div>
+      </div>
+
+      <div id="report" class="hidden"></div>
+
+      <div style="display:flex;gap:12px;margin-top:16px">
+        <button class="btn ghost" style="flex:1" onclick="editAnswer()">← 改答案</button>
+        <button class="btn ghost" style="flex:1" onclick="restart()">再测一次</button>
+      </div>
+      <p class="foot">本测试仅供娱乐与自我觉察，非专业心理诊断</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const OPTS = ['完全不像我', '有点像我', '比较像我', '非常像我'];
+
+/* d: 'A' = 立 flag 的密度（越像我，立得越多）
+      'B' = 兑现率（越像我，越会做完） */
+const QS = [
+  { d:'A', t:'每年年底，我都会认认真真列一份新年计划。' },
+  { d:'B', t:'我说过要做的事，基本都做了。' },
+  { d:'A', t:'想到什么，我就发出来说我要做什么。' },
+  { d:'B', t:'年初定下的目标，到了年底大部分都完成了。' },
+  { d:'A', t:'我有很多「明年要瘦、要学、要存钱」的念头。' },
+  { d:'B', t:'我的计划很少半途而废。' },
+  { d:'A', t:'我会在群里或者朋友面前宣布我的目标。' },
+  { d:'B', t:'我答应别人的事，一定会做完。' },
+  { d:'A', t:'身边的人都知道我今年想做成什么。' },
+  { d:'B', t:'我说「要开始了」的事情，一般真的就开始了。' },
+];
+
+const TYPES = {
+  flag: {
+    name:'立旗型', sub:'说过就当做过',
+    one:'一年立三百个旗，做成三个也算三个。',
+    hooks:['你的计划表里，还躺着去年没做完的。','一说出来就轻松了，反而不做了。','年底会自责，然后明年再立一次。'],
+    teaser:'你缺的从来不是决心，是「只立三个」的狠心。',
+    bel:'「我不是不做，我是先说。说了我就有劲了。」',
+    traits:['<b>立得快</b>：热情一来，什么都说。','<b>说完就爽</b>：宣布的那一刻最开心。','<b>计划很漂亮</b>：细节都想好了。'],
+    mines:['计划表里躺着去年没做完的。','一说出来就轻松了，反而不做了。','年底自责，然后明年再立一次。','别人已经不太信你的「我要」。'],
+    manual:['一年只立三个，写下来，贴在看得见的地方。','把「我要变好」换成「周三晚上七点做什么」。','先别发朋友圈，做完一个月再说。','找一个能提醒你的人，不是点赞的人。'],
+    charge:['目标写成「动作 + 时间 + 地点」。','删掉那些你只是「想想」的。','每月给自己 10 分钟复盘。','只请一个人监督。','做完一件，再立下一件。'],
+    match:[['你的优点','起点快'],['最容易','说完就放下'],['明年适合','只立三个']]
+  },
+  hen: {
+    name:'狠人型', sub:'说到就到',
+    one:'你答应的事，好像很少有没做的。',
+    hooks:['你答应太多了，因为你不习惯说不。','做完也不休息，对自己太狠。','计划没做成时，你比谁都难受。'],
+    teaser:'你很少让人失望，代价是你也很少让自己轻松。',
+    bel:'「说了就要做到，不然别说。」',
+    traits:['<b>说到做到</b>：不解释，直接做。','<b>不会撒娇</b>：硬着头皮也做完。','<b>别人信你</b>：因为你真的做过。'],
+    mines:['答应太多，因为你不习惯说不。','对自己太狠，做完也不休息。','计划没做成时，你比谁都难受。','你很少给自己留退路。'],
+    manual:['明年只立三个，多的那七个不立。','允许一个计划没做成，不追责。','把休息也写进计划里。','把「我答应了」换成「我想做」。'],
+    charge:['每年只保留三个真正重要的目标。','每个季度砍掉一件。','做完算完成，不算应该。','给计划留 20% 的余地。','把「拒绝」练一遍。'],
+    match:[['你的优点','信用高'],['最容易','答应太多'],['明年适合','少立，但立更难的']]
+  },
+  sui: {
+    name:'随缘型', sub:'不立就不欠',
+    one:'你不立 flag，所以你没有心理负担。',
+    hooks:['你会觉得自己「一年什么也没干成」。','想做的事一直只在嘴上。','年底会有一次突然的慌。'],
+    teaser:'你看起来很轻松，但有一部分是「不敢认真」。',
+    bel:'「计划赶不上变化，我随缘。」',
+    traits:['<b>不给自己设限</b>：也少了很多压力。','<b>遇到什么做什么</b>：灵活。','<b>不太回顾</b>：过去了就过去了。'],
+    mines:['你会觉得自己「一年什么也没干成」。','想做的事一直只在嘴上。','容易被人说「没规划」。','年底会有一次突然的慌。'],
+    manual:['给自己定一件很小的事：今年做成就行。','用一个「季度目标」代替年度计划。','把「随缘」换成「碰到就做」。','年底写五句话，也算回顾。'],
+    charge:['只立一个目标，失败率更低。','用「本周」代替「今年」。','做完了再决定下一步。','允许改主意，但要写下来。','找一件不用计划也能坚持的事。'],
+    match:[['你的优点','自由'],['最容易','什么都没留下'],['明年适合','只做一件']]
+  },
+  men: {
+    name:'闷声型', sub:'做完你才知道',
+    one:'你不说，等你做完别人才知道。',
+    hooks:['你不太求助，所以走得慢。','做完也不说，机会就过去了。','你有时候会觉得「没人看见」。'],
+    teaser:'你今年做成的事，可能比你自己记得的更多。',
+    bel:'「做成再说，说早了没意义。」',
+    traits:['<b>安静地做</b>：不太说，但一直在动。','<b>别人后知后觉</b>：你做完才被发现。','<b>不太需要掌声</b>：也谈不上享受。'],
+    mines:['你不太求助，所以走得慢。','做完也不说，机会就过去了。','你可能会觉得「没人看见」。','别人以为你什么都没做。'],
+    manual:['做完之后，说一句，让别人知道。','找人一起做，进度会快。','把自己做的事写个记录。','主动展示成果，这不叫炫耀。'],
+    charge:['做到 60% 就说出来，别等 100%。','每月写一句进展。','找一个能听懂你的人说进度。','展示的时候讲问题，不讲成就。','把成果发给需要的人，不是发给所有人。'],
+    match:[['你的优点','扎实'],['最容易','没人知道'],['明年适合','做完大声点']]
+  },
+};
+
+function buildReport(key){
+  const d = TYPES[key];
+  return `
+    <div class="rp">
+      <h3>你的画像</h3>
+      <div class="bel"><span>你的核心一句话</span><p>${d.bel}</p></div>
+      <ul>${d.traits.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>
+    <div class="rp">
+      <h3>四条雷区</h3>
+      <ul>${d.mines.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>
+    <div class="rp">
+      <h3>明年怎么立</h3>
+      ${d.manual.map(x=>`<div class="ph"><p>${x}</p></div>`).join('')}
+    </div>
+    <div class="rp">
+      <h3>立 flag 的实用做法</h3>
+      <ul>${d.charge.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>
+    <div class="rp">
+      <h3>配对速查</h3>
+      <table>${d.match.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+    </div>`;
+}
+
+let idx = 0, scoreA = 0, scoreB = 0;
+const answers = [];
+const STAGE = 'free';
+
+function start(){
+  idx = 0; scoreA = 0; scoreB = 0; answers.length = 0;
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+
+function render(){
+  const q = QS[idx];
+  document.getElementById('qnum').textContent = `Q${idx+1} / ${QS.length}`;
+  document.getElementById('qtext').textContent = q.t;
+  document.getElementById('pbar').style.width = (idx / QS.length * 100) + '%';
+  const box = document.getElementById('opts');
+  box.innerHTML = '';
+  OPTS.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt' + (answers[idx] === i ? ' sel' : '');
+    b.textContent = o;
+    b.onclick = () => pick(i);
+    box.appendChild(b);
+  });
+  document.getElementById('backbtn').classList.toggle('off', idx === 0);
+}
+
+function recount(){
+  let a = 0, b = 0;
+  for (let i = 0; i < answers.length; i++){
+    if (answers[i] == null) continue;
+    if (QS[i].d === 'A') a += answers[i]; else b += answers[i];
+  }
+  scoreA = a; scoreB = b;
+}
+
+function pick(v){
+  answers[idx] = v;
+  recount();
+  idx++;
+  if (idx < QS.length) render(); else showResult();
+}
+
+function back(){
+  if (idx <= 0) return;
+  idx--;
+  answers.length = idx + 1;
+  recount();
+  render();
+}
+
+function editAnswer(){
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  idx = QS.length - 1;
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showResult(){
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+
+  const pa = Math.round(scoreA / 15 * 100), pb = Math.round(scoreB / 15 * 100);
+  const hiA = pa >= 50, hiB = pb >= 50;
+  const key = (hiA && !hiB) ? 'flag' : (hiA && hiB) ? 'hen' : (!hiA && hiB) ? 'men' : 'sui';
+  const t = TYPES[key];
+  window.__type = key;
+
+  document.getElementById('rType').textContent = t.name + ' · ' + t.sub;
+  document.getElementById('rOne').textContent = t.one;
+  document.getElementById('aVal').textContent = pa + '%';
+  document.getElementById('bVal').textContent = pb + '%';
+  setTimeout(()=>{
+    document.getElementById('aBar').style.width = pa + '%';
+    document.getElementById('bBar').style.width = pb + '%';
+  }, 60);
+
+  document.getElementById('hooks').innerHTML = t.hooks.map(h=>`<p>${h}</p>`).join('');
+  document.getElementById('teaser').textContent = t.teaser;
+
+  const isFree = (STAGE === 'free');
+  document.getElementById('report').classList.toggle('hidden', !isFree);
+  document.getElementById('paywall').classList.toggle('hidden', isFree);
+  if (isFree) document.getElementById('report').innerHTML = buildReport(key);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buy(){
+  alert('在主页「个人商店」下单，0.99 元，付款后自动发货完整报告。');
+}
+
+function restart(){
+  idx = 0; scoreA = 0; scoreB = 0; answers.length = 0;
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('start').classList.remove('hidden');
+  window.scrollTo({top:0});
+}
+</script>
+</body>
+</html>
