@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>你的 2026 年度关键词</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(760px 460px at 8% -6%,#ffe4f0 0%,transparent 62%),
+      radial-gradient(700px 430px at 102% 4%,#e3eaff 0%,transparent 60%),
+      linear-gradient(170deg,#fdf8fc 0%,#f4eeff 52%,#eef3ff 100%);
+    min-height:100vh;color:#2b2733;padding:22px 16px 46px;
+    display:flex;align-items:flex-start;justify-content:center;overflow-x:hidden;
+  }
+  .blob{position:fixed;border-radius:50%;filter:blur(58px);opacity:.5;pointer-events:none;z-index:0;
+    animation:float 14s ease-in-out infinite}
+  .b1{width:230px;height:230px;background:#ffd3e6;top:-70px;left:-60px}
+  .b2{width:260px;height:260px;background:#d6e2ff;bottom:-90px;right:-80px;animation-delay:-7s}
+  @keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(14px,18px,0) scale(1.08)}}
+  .wrap{width:100%;max-width:420px;position:relative;z-index:1}
+  .card{
+    background:linear-gradient(180deg,#ffffff 0%,#ffffff 62%,#fbf8ff 100%);
+    border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:26px 22px;
+    box-shadow:0 20px 54px rgba(124,77,214,.15),0 2px 6px rgba(124,77,214,.05);
+  }
+  h1{font-size:23px;line-height:1.34;letter-spacing:-.4px;font-weight:800;
+    background:linear-gradient(118deg,#33224f 0%,#6d3fd0 62%,#b455d8 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:13px;color:#8a8399;margin-top:10px;line-height:1.7}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;margin-bottom:14px;
+    background:linear-gradient(135deg,#f4ecff,#ffe8f3);color:#7c4dd6;
+    font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;
+    border:1px solid #e9dcff;letter-spacing:.3px
+  }
+  .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#a86ef0;flex:0 0 auto;
+    box-shadow:0 0 0 3px rgba(168,110,240,.16);animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(168,110,240,.16)}50%{box-shadow:0 0 0 7px rgba(168,110,240,0)}}
+  .btn{
+    position:relative;overflow:hidden;display:block;width:100%;border:0;border-radius:16px;padding:16px;
+    font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;letter-spacing:.2px;
+    background:linear-gradient(135deg,#a78bfa 0%,#7c3aed 55%,#c026d3 100%);color:#fff;
+    box-shadow:0 12px 26px rgba(124,58,237,.32);
+  }
+  .btn::after{content:'';position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 72%);
+    transform:translateX(-130%);animation:sheen 4.2s ease-in-out infinite}
+  @keyframes sheen{0%,62%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
+  .btn:active{transform:translateY(1px) scale(.995);box-shadow:0 6px 14px rgba(124,58,237,.3)}
+  .btn.ghost{background:#f4f0fb;color:#7c4dd6;box-shadow:none;border:1px solid #e8dcff}
+  .btn.ghost::after{display:none}
+  .progress{height:8px;background:#efe9f8;border-radius:99px;overflow:hidden;margin-bottom:18px;
+    box-shadow:inset 0 1px 2px rgba(124,77,214,.09)}
+  .progress i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#f0abfc,#a78bfa 45%,#7c3aed);
+    box-shadow:0 0 12px rgba(167,139,250,.55);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+  .qnum{display:inline-block;background:#f5f0ff;color:#7c4dd6;font-size:11px;font-weight:700;
+    padding:5px 11px;border-radius:999px;letter-spacing:.6px;margin-bottom:14px}
+  .qtext{font-size:19px;line-height:1.55;font-weight:700;margin-bottom:20px;min-height:56px;letter-spacing:-.2px}
+  .opt{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    border:1.5px solid #eee7f9;background:#fff;border-radius:15px;padding:15px 16px;margin-bottom:11px;
+    font-size:15px;font-family:inherit;color:#3b3547;cursor:pointer;transition:.16s;
+    box-shadow:0 2px 8px rgba(124,77,214,.05);
+  }
+  .opt::before{content:'';width:17px;height:17px;border-radius:50%;flex:0 0 auto;
+    border:2px solid #ded4f2;background:#fff;transition:.16s}
+  .opt:active{background:#faf6ff;border-color:#d3c1f7}
+  .opt.sel{border-color:#a78bfa;background:linear-gradient(135deg,#f7f1ff,#fdf2fb);
+    font-weight:700;color:#5b34b5;box-shadow:0 10px 22px rgba(124,58,237,.14)}
+  .opt.sel::before{background:#7c3aed;border-color:#7c3aed;box-shadow:inset 0 0 0 3px #fff}
+  .back{margin-top:6px;background:none;border:none;font-family:inherit;font-size:13px;
+    color:#a9a2b8;padding:12px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .back:active{color:#7c4dd6}
+  .back.off{visibility:hidden}
+  .dim{margin:18px 0 4px}
+  .dim .row{display:flex;justify-content:space-between;font-size:12.5px;color:#6b6379;margin-bottom:7px}
+  .dim .row span:last-child{font-weight:800;color:#4a3a6b}
+  .dim .bar{height:12px;background:#f1ecfa;border-radius:99px;overflow:hidden;
+    box-shadow:inset 0 1px 2px rgba(124,77,214,.08)}
+  .dim .bar i{display:block;height:100%;width:0;border-radius:99px;
+    transition:width .85s cubic-bezier(.2,.8,.2,1)}
+  .a i{background:linear-gradient(90deg,#ffb3cc,#ff5f96);box-shadow:0 0 12px rgba(255,95,150,.45)}
+  .b i{background:linear-gradient(90deg,#a9d4ff,#4c8dfb);box-shadow:0 0 12px rgba(76,141,251,.4)}
+  .type{font-size:29px;font-weight:900;letter-spacing:-.8px;margin:8px 0 6px;line-height:1.25;
+    background:linear-gradient(118deg,#5b21b6,#9333ea 55%,#db2777);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .oneline{font-size:14px;color:#7c4dd6;font-weight:700;line-height:1.65;margin-bottom:20px;
+    padding-left:12px;border-left:3px solid #ddd0fb}
+  #hooks{counter-reset:h}
+  .hook{background:linear-gradient(180deg,#faf7ff,#fff);border:1px solid #ece2fb;
+    border-radius:16px;padding:15px 16px;margin:14px 0}
+  .hook p{font-size:14px;line-height:1.72;color:#4a4358;margin-bottom:10px}
+  .hook p:last-child{margin-bottom:0}
+  .hook b{color:#7c4dd6}
+  #hooks p{counter-increment:h;position:relative;padding-left:28px}
+  #hooks p::before{content:counter(h);position:absolute;left:0;top:2px;width:19px;height:19px;
+    border-radius:50%;background:#eee1ff;color:#7c3aed;font-size:11px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;line-height:1}
+  .fade{position:relative}
+  .lock{margin-top:16px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#fff 40%);
+    padding-top:28px;text-align:center}
+  .lock .k{font-size:15px;font-weight:800;margin-bottom:8px}
+  .lock .d{font-size:13px;color:#8a8399;line-height:1.75;margin-bottom:16px}
+  .price{font-size:12px;color:#a9a2b8;margin-top:10px}
+  .foot{font-size:11px;color:#b3acc0;text-align:center;line-height:1.75;margin-top:24px}
+  .hidden{display:none}
+  /* ---- 完整报告区 ---- */
+  #report{counter-reset:r}
+  .rp{background:#fff;border:1px solid #f2ecfb;border-radius:18px;padding:19px 17px;
+    box-shadow:0 10px 26px rgba(126,94,168,.09);margin:14px 0;position:relative;
+    animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  #report .rp{counter-increment:r}
+  #report .rp:nth-child(2){animation-delay:.06s}
+  #report .rp:nth-child(3){animation-delay:.12s}
+  #report .rp:nth-child(4){animation-delay:.18s}
+  #report .rp:nth-child(5){animation-delay:.24s}
+  .rp h3{font-size:15.5px;display:flex;align-items:center;gap:8px;margin-bottom:12px;font-weight:800}
+  .rp h3::before{content:'';width:4px;height:16px;border-radius:2px;
+    background:linear-gradient(180deg,#a86ef0,#7c4dd6)}
+  #report .rp h3::after{content:counter(r,decimal-leading-zero);margin-left:auto;
+    font-size:11px;font-weight:800;color:#cfc2ea;letter-spacing:1.5px}
+  .rp p{font-size:14px;line-height:1.8;color:#4a4358}
+  .rp ul{list-style:none}
+  .rp li{font-size:14px;line-height:1.75;color:#4a4358;padding-left:18px;position:relative;margin-bottom:8px}
+  .rp li::before{content:'';position:absolute;left:5px;top:9px;width:5px;height:5px;border-radius:50%;
+    background:#c4a8f0}
+  .rp li b{color:#7c4dd6}
+  .rp .bel{background:linear-gradient(135deg,#f8f3ff,#fdf3fb);border-left:3px solid #c9a8f5;
+    border-radius:0 14px 14px 0;padding:13px 15px;margin-bottom:14px}
+  .rp .bel span{font-size:11px;color:#a9a2b8;display:block;margin-bottom:6px;letter-spacing:.4px}
+  .rp .bel p{font-size:14px;font-weight:700}
+  .rp .ph{background:#faf7ff;border-radius:14px;padding:12px 14px;margin-bottom:9px;
+    border-left:3px solid #c9a8f5}
+  .rp .ph .t{font-size:12.5px;font-weight:700;color:#7c4dd6;margin-bottom:5px}
+  .rp .ph p{font-size:13.5px;line-height:1.75}
+  .rp table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .rp td{padding:9px 4px;border-bottom:1px solid #f1ebfa;line-height:1.55}
+  .rp td:first-child{font-weight:800;color:#7c4dd6;width:34%}
+  .rp tr:last-child td{border-bottom:0}
+</style>
+<style>
+  #bars .dim:nth-child(1) .bar i{background:linear-gradient(90deg,#ffb3cc,#ff5f96);box-shadow:0 0 12px rgba(255,95,150,.45)}
+  #bars .dim:nth-child(2) .bar i{background:linear-gradient(90deg,#cbb3ff,#7c3aed);box-shadow:0 0 12px rgba(124,58,237,.35)}
+  #bars .dim:nth-child(3) .bar i{background:linear-gradient(90deg,#a9d4ff,#4c8dfb);box-shadow:0 0 12px rgba(76,141,251,.4)}
+</style>
+</head>
+<body>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="wrap">
+  <div class="card" id="card">
+
+    <div id="start">
+      <span class="badge">2026 回顾测试 · 12 题</span>
+      <h1>你的 2026<br>年度关键词</h1>
+      <p class="sub">12 道题，给你这一年挑一个词。<br>说的是回看，不是预测。</p>
+      <div style="height:22px"></div>
+      <button class="btn" onclick="start()">开始测试</button>
+      <p class="foot">本测试仅供娱乐与自我觉察，非专业心理诊断</p>
+    </div>
+
+    <div id="quiz" class="hidden">
+      <div class="progress"><i id="pbar"></i></div>
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+      <button class="back off" id="backbtn" onclick="back()">← 上一题</button>
+    </div>
+
+    <div id="result" class="hidden">
+      <span class="badge">你的 2026 关键词</span>
+      <div class="type" id="rType"></div>
+      <p class="oneline" id="rOne"></p>
+
+      <div class="qnum" style="margin-top:20px">这一年，你出现最多的三个词</div>
+      <div id="bars"></div>
+
+      <div class="hook" id="hooks"></div>
+
+      <div class="fade">
+        <div class="hook" style="border-left-color:#ffd8a8;background:#fff9f0">
+          <p><b>你可能还会遇到…</b></p>
+          <p id="teaser" style="color:#7a6a55"></p>
+        </div>
+
+        <div class="lock" id="paywall">
+          <div class="k">完整报告 · 0.99 元</div>
+          <div class="d">这一年画像 · 留下的痕迹<br>可能卡住的地方 · 接下来可以试试 · 换个词看看</div>
+          <button class="btn" onclick="buy()">解锁完整报告</button>
+          <p class="price">付款后自动发货 · 单文件离线可看</p>
+        </div>
+      </div>
+
+      <div id="report" class="hidden"></div>
+
+      <div style="display:flex;gap:12px;margin-top:16px">
+        <button class="btn ghost" style="flex:1" onclick="editAnswer()">← 改答案</button>
+        <button class="btn ghost" style="flex:1" onclick="restart()">再测一次</button>
+      </div>
+      <p class="foot">本测试仅供娱乐与自我觉察，非专业心理诊断</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ---- 12 道四选一，每题 4 个选项分别指向 1 个关键词桶 ---- */
+const QS = [
+  { t:'年底回看这一年，你最先想到的是——', o:[
+    ['有几件事我一直在往前推，越推越有劲','qi'],
+    ['我大部分时间在攒，只是还没拿出来用','xu'],
+    ['我终于从一段很耗的日子里缓过来了','hui'],
+    ['我一直在撑，撑得还行，就是有点久','ying'] ] },
+  { t:'手机相册里，这一年更多是哪一种？', o:[
+    ['两种生活的交界：旧的还没走，新的已经来了','huan'],
+    ['收拾干净的角落、整理好的清单','shou'],
+    ['新地方、新面孔、没去过的地段','po'],
+    ['会议、文档、改到第七版的东西','luo'] ] },
+  { t:'这一年，你的作息更像——', o:[
+    ['越忙越来劲，晚睡也不觉得亏','qi'],
+    ['白天干活，晚上拿回一点自己的时间','xu'],
+    ['好一些了，睡够了，也知道要休息','hui'],
+    ['挺乱的，常靠熬夜把白天补回来','ying'] ] },
+  { t:'这一年你做的最难的一个决定——', o:[
+    ['换了个方向，虽然还不知道终点在哪','huan'],
+    ['把该结束的结束了，删了一批人和事','shou'],
+    ['试了以前不敢试的，第一次站在新圈里','po'],
+    ['把想法真的做出来了，哪怕很小','luo'] ] },
+  { t:'朋友问你「今年怎么样」，你常说的是——', o:[
+    ['「挺猛的，做了几件以前不敢做的事」','qi'],
+    ['「在准备，先不说了」','xu'],
+    ['「好多了，缓过来了」','hui'],
+    ['「就那样，撑着呗」','ying'] ] },
+  { t:'今年你花时间最多的事——', o:[
+    ['弄一个能拿得出手的东西','luo'],
+    ['认识新的人、进新的圈子','po'],
+    ['收尾和整理，把散的都归位','shou'],
+    ['想清楚要不要换一条路','huan'] ] },
+  { t:'你手机里的备忘录，今年最多的是——', o:[
+    ['想到就做的清单，很多已经打勾了','qi'],
+    ['教程、笔记、资料，还没看完','xu'],
+    ['一些写给自己的话，看了会好受一点','hui'],
+    ['待办和截止日期，永远删不完','ying'] ] },
+  { t:'今年你最大的变化是——', o:[
+    ['终于不飘了，做事开始有回音','luo'],
+    ['不再把自己困在一个圈里','po'],
+    ['学会了关掉一些门','shou'],
+    ['换了环境、城市或者岗位，还在适应','huan'] ] },
+  { t:'这一年最难的时候，你靠什么过去的——', o:[
+    ['想清楚了就得动，动起来就没那么难','qi'],
+    ['相信现在攒的东西以后用得上','xu'],
+    ['允许自己慢下来，先把自己养回来','hui'],
+    ['硬扛，扛到它自己过去','ying'] ] },
+  { t:'你的桌面或者房间，现在是什么样——', o:[
+    ['摊着一堆正在做的东西','luo'],
+    ['多了不少今年才开始碰的新东西','po'],
+    ['很干净，东西少了，该扔的都扔了','shou'],
+    ['一半收着旧的，一半给新的腾地方','huan'] ] },
+  { t:'对明年的自己，你最想说——', o:[
+    ['继续往前，别停','qi'],
+    ['攒的那些该拿出来用了','xu'],
+    ['记得休息，别再把自己用坏','hui'],
+    ['撑不住就说出来，你不用一直那么能扛','ying'] ] },
+  { t:'用一个动作形容这一年，你选——', o:[
+    ['搬 —— 换了地方，还在搬箱子','huan'],
+    ['合 —— 把开着的都合上了','shou'],
+    ['迈 —— 跨出去一步，没回头','po'],
+    ['写 —— 写完了、写完了、写完了','luo'] ] },
+];
+
+const ORDER = ['qi','xu','hui','ying','huan','shou','po','luo'];
+const NAMES = {qi:'起势', xu:'蓄力', hui:'回血', ying:'硬撑', huan:'换乘', shou:'收口', po:'破圈', luo:'落地'};
+
+const TYPES = {
+  qi: {
+    name:'起势', sub:'一直在往前推',
+    one:'这一年你一直在往前推，而且推得动。',
+    hooks:['你今年很多决定是自己做的，没怎么跟人商量。','你把「忙」当成了默认状态，休息变成一件需要理由的事。','有几次你已经到极限了，只是没人看出来。'],
+    teaser:'你有一个很难得的特点，但它也在偷偷收你利息。',
+    bel:'「我不是在等机会，我是在把它做出来。」',
+    traits:['<b>说做就做</b>：很多事你想完就开始动手了。','<b>节奏偏快</b>：停下来的时间不多，但你自己不觉得累。','<b>有股劲</b>：别人还在犹豫时，你已经走出几步。'],
+    mines:['你做的决定多半自己扛，没怎么和人商量。','你把「忙」当成默认状态，休息变成一件需要理由的事。','有几次你是硬撑过来的，只是没人知道。','深夜你也会想「这么拼，到底为了什么」。'],
+    tries:['挑一件今年做成的事写下来：当时你怕什么，后来怎么过去的。','给明年留一段空白，不安排事，就休息。','把「我在忙」说具体一点，别人才帮得上忙。','找一个不用你表现的人，说说你不那么好的那部分。'],
+    match:[['动力来源','做成事本身'],['最容易忽略','你自己也需要休息'],['明年适合','把正在推的那件推到能看到结果']]
+  },
+  xu: {
+    name:'蓄力', sub:'看着没动，其实在攒',
+    one:'你这一年看着像在原地，其实一直在往里攒。',
+    hooks:['你常常觉得「我还不够」，所以还没开始。','收藏越来越少点开，笔记越写越长。','你不太愿意讲自己在准备什么，怕被问进度。'],
+    teaser:'你攒的东西已经够了，差的是一个开始的日子。',
+    bel:'「我不是没动，我是在准备动。」',
+    traits:['<b>看得多试得少</b>：不是懒，是在攒把握。','<b>东西都在本子里</b>：收藏夹、笔记，还没拿出去用。','<b>对自己有要求</b>：宁可晚一点，也不愿意将就。'],
+    mines:['你常常觉得「我还不够」，所以迟迟不开始。','收藏越来越多，动手越来越少。','不太愿意讲自己在准备什么，怕被问进度。','今年你有过几次想放弃「再等等」。'],
+    tries:['从攒的东西里挑一件最小的，这个月就做出来。','把「准备」写成能打勾的清单，别只放在脑子里。','找一个人说说你在做什么，说出来会更快。','允许自己交一个「不完美但已经完成」的版本。'],
+    match:[['你的优势','想得比同龄人远'],['最容易卡住','一直等一个更好的时机'],['明年适合','把攒的 10% 拿出来换成结果']]
+  },
+  hui: {
+    name:'回血', sub:'从很耗的地方走回来',
+    one:'这一年你是从很耗的地方，一步步走回来的。',
+    hooks:['你可能觉得这一年「什么都没做成」。','有些人还按以前的期待要求你。','你偶尔会因为「又退回老样子」而自责。'],
+    teaser:'这一年最该算进成果的那件事，你还没给自己算。',
+    bel:'「我不是变好了，我是慢慢恢复了。」',
+    traits:['<b>最大的成就是过来了</b>：哪怕别人看不出来。','<b>开始会拒绝</b>：会说不、会推掉、会早睡。','<b>期待变小了</b>：但变得更具体了。'],
+    mines:['你可能觉得这一年「什么都没做成」。','有些人还按以前的期待要求你。','偶尔会因为「又退回老样子」而自责。','你不太敢说自己现在其实还很脆弱。'],
+    tries:['把今年撑过来的事写一遍，这也算成果。','留一个每天只要 10 分钟的固定小事：走路、晒太阳、泡茶。','少跟消耗你的人解释。','明年只定一件要做的事。'],
+    match:[['你的进步','能撑过来就是进步'],['最容易','拿「没做成什么」否定自己'],['明年适合','把恢复继续下去，别急着重启']]
+  },
+  ying: {
+    name:'硬撑', sub:'撑得挺好，就是太久',
+    one:'这一年你撑得挺好，就是撑得太久了。',
+    hooks:['你的睡眠、胃口、脾气，是今年最先出问题的三样。','你答应了太多不能拒绝的事。','你已经很久没问过自己「我想不想」。'],
+    teaser:'你身上有一个已经在响的警报，只是你把它当成了背景音。',
+    bel:'「我不能倒，还有人在等我。」',
+    traits:['<b>事是做完的，人是不行的</b>：很多事都不在状态好的时候做。','<b>很能扛</b>：也很少说累。','<b>日程是满的</b>：空的地方也是留给别人的。'],
+    mines:['早就在报警了，只是你把它当成正常。','睡眠、胃口、脾气，是今年最先出问题的三样。','你答应了太多不能拒绝的事。','很久没问过自己「我想不想」。'],
+    tries:['这个月推掉一件「不推就会一直做下去」的事。','找一个真的能说实话的人。','把睡眠放回第一位，别拿它换别的。','明年做一件「只为自己」的事。'],
+    match:[['你的优点','可靠，能扛'],['最容易','憋到极限还不说'],['明年适合','少撑一点，多休息一点']]
+  },
+  huan: {
+    name:'换乘', sub:'换了车，还没到站',
+    one:'你今年在路上换了一趟车，还没到站。',
+    hooks:['你被问过「怎么还没定下来」。','过渡期最熬人的是，没人在乎你正在过渡。','你偶尔怀疑自己是不是选错了。'],
+    teaser:'你现在所在的位置，别人看不见，但它确实存在。',
+    bel:'「旧的已经放下了，新的还没坐稳。」',
+    traits:['<b>换过一样东西</b>：工作、城市、身份，或者一段关系。','<b>两头都不是</b>：现在正处在这个阶段。','<b>老拿以前比</b>：会拿旧标准衡量现在，然后觉得不如以前。'],
+    mines:['你被问过「怎么还没定下来」。','过渡期最熬人的是，没人在乎你正在过渡。','偶尔怀疑自己是不是选错了。','你还没来得及给新的一段起名字。'],
+    tries:['给这段过渡起个名字，它就不算浪费。','把「还没定下来」当成一种正常状态。','找走过同一条路的人聊 30 分钟。','列一张名单：哪些属于过去，哪些属于现在。'],
+    match:[['要记住','换乘不是迷路'],['最容易','用别人的时间表要求自己'],['明年适合','在新路上坐到有一站']]
+  },
+  shou: {
+    name:'收口', sub:'把散着的都收回来',
+    one:'你这一年做的是「收」，把散着的都收回来了。',
+    hooks:['有些人会觉得你变冷了。','你偶尔后悔关掉的某一扇门。','收完之后，会有一段空。'],
+    teaser:'你把口合上了，但还没决定下一件要打开什么。',
+    bel:'「该结束的就让它结束。」',
+    traits:['<b>做的是减法</b>：删、拒、停、退群。','<b>把口合上了</b>：开着的，一个个合起来。','<b>更清楚什么不值得</b>：比去年清楚。'],
+    mines:['有些人会觉得你变冷了。','偶尔后悔关掉的某一扇门。','收完之后会有一段空。','你可能会把「收」误当成「退」。'],
+    tries:['列一下今年关掉的门，写清为什么关。','空下来的时间，先别急着填。','跟被关在门外的人，好好说一次。','明年挑一件值得重新开始的事。'],
+    match:[['你的能力','断得开'],['最容易','把收当成退'],['明年适合','收完了，再挑一件打开']]
+  },
+  po: {
+    name:'破圈', sub:'走出了原来那个圈',
+    one:'你今年走出了原来一直待着的那个圈。',
+    hooks:['在新圈子里你并不擅长，会有几次不安。','原来的人可能会说你「变了」。','你容易把自己忙成社交。'],
+    teaser:'新地方你已经站住了，接下来是决定要不要扎根。',
+    bel:'「原来我也可以在别的地方。」',
+    traits:['<b>做了很多第一次</b>：第一次说的话、去的地方、见的人。','<b>换了个层次</b>：身边的圈子不一样了。','<b>怕的东西变小了</b>：以前觉得难的，现在能做。'],
+    mines:['在新圈子里你并不擅长，会有几次不安。','原来的人可能会说你「变了」。','容易把自己忙成社交。','别把新认识的人当成归属。'],
+    tries:['写下今年新认识的三个人，想想他们为什么值得。','独立做成一件事，不靠人。','别急着在圈子里找归属，先把本事长出来。','明年在这里做一件能拿得出手的事。'],
+    match:[['你的运气','走在外面'],['最容易','把热闹当圈子'],['明年适合','把它变主场']]
+  },
+  luo: {
+    name:'落地', sub:'想的事落到了地上',
+    one:'你今年把想的事，一点点落到了地上。',
+    hooks:['你被人说过「太实在」「不懂包装」。','做事的时候你容易忘记生活。','你会觉得别人都在跑，只有你在磨。'],
+    teaser:'你已经把东西做出来了，接下来要决定给谁看。',
+    bel:'「想得再好，不如做出来一个。」',
+    traits:['<b>说的少了做的多了</b>：今年你把想法变成过东西。','<b>耐心变长了</b>：愿意为一个结果等久一点。','<b>更在意「有没有用」</b>：不太在意好不好看。'],
+    mines:['会被人说「太实在」「不懂包装」。','做事的时候容易忘记生活。','你会觉得别人都在跑，只有你在磨。','有时候会因为进展慢而自我怀疑。'],
+    tries:['把今年做成的东西整理成一个可以展示的样子。','给自己半个月不做新的，只把现有的做完。','跟一个不懂你行业的人讲清楚你在做什么。','明年把一件事推到「别人也用得上」。'],
+    match:[['你的能力','把想法变成实物'],['最容易','只顾往前忘了看路'],['明年适合','把做出来的递给别人']]
+  },
+};
+
+function buildReport(key){
+  const d = TYPES[key];
+  return `
+    <div class="rp">
+      <h3>你的画像</h3>
+      <div class="bel"><span>你的核心一句话</span><p>${d.bel}</p></div>
+      <ul>${d.traits.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>
+    <div class="rp">
+      <h3>这一年留下的痕迹</h3>
+      <ul>${d.mines.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>
+    <div class="rp">
+      <h3>接下来可以试试</h3>
+      ${d.tries.map(x=>`<div class="ph"><p>${x}</p></div>`).join('')}
+    </div>
+    <div class="rp">
+      <h3>换个词看看</h3>
+      <table>${d.match.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+    </div>`;
+}
+
+let idx = 0;
+const answers = [];
+const STAGE = 'free';
+
+function start(){
+  idx = 0; answers.length = 0;
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+
+function render(){
+  const q = QS[idx];
+  document.getElementById('qnum').textContent = `Q${idx+1} / ${QS.length}`;
+  document.getElementById('qtext').textContent = q.t;
+  document.getElementById('pbar').style.width = (idx / QS.length * 100) + '%';
+  const box = document.getElementById('opts');
+  box.innerHTML = '';
+  q.o.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt' + (answers[idx] === i ? ' sel' : '');
+    b.textContent = o[0];
+    b.onclick = () => pick(i);
+    box.appendChild(b);
+  });
+  document.getElementById('backbtn').classList.toggle('off', idx === 0);
+}
+
+function pick(v){
+  answers[idx] = v;
+  idx++;
+  if (idx < QS.length) render(); else showResult();
+}
+
+function back(){
+  if (idx <= 0) return;
+  idx--;
+  answers.length = idx + 1;
+  render();
+}
+
+function editAnswer(){
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  idx = QS.length - 1;
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function tally(){
+  const c = {}; ORDER.forEach(k=>c[k]=0);
+  answers.forEach((v,i)=>{ if (v==null) return; c[QS[i].o[v][1]]++; });
+  return c;
+}
+
+function showResult(){
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+
+  const c = tally();
+  let best = ORDER[0];
+  ORDER.forEach(k=>{ if (c[k] > c[best]) best = k; });
+  const t = TYPES[best];
+  window.__type = best;
+
+  document.getElementById('rType').textContent = t.name + ' · ' + t.sub;
+  document.getElementById('rOne').textContent = t.one;
+
+  const top = ORDER.slice().sort((a,b)=>c[b]-c[a]).slice(0,3);
+  document.getElementById('bars').innerHTML = top.map(k=>{
+    const p = Math.round(c[k] / QS.length * 100);
+    return `<div class="dim"><div class="row"><span>${NAMES[k]}</span><span>${p}%</span></div>
+      <div class="bar"><i data-w="${p}"></i></div></div>`;
+  }).join('');
+  setTimeout(()=>{
+    document.querySelectorAll('#bars .bar i').forEach(el=>{ el.style.width = el.dataset.w + '%'; });
+  }, 80);
+
+  document.getElementById('hooks').innerHTML = t.hooks.map(h=>`<p>${h}</p>`).join('');
+  document.getElementById('teaser').textContent = t.teaser;
+
+  const isFree = (STAGE === 'free');
+  document.getElementById('report').classList.toggle('hidden', !isFree);
+  document.getElementById('paywall').classList.toggle('hidden', isFree);
+  if (isFree) document.getElementById('report').innerHTML = buildReport(best);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buy(){
+  alert('在主页「个人商店」下单，0.99 元，付款后自动发货完整报告。');
+}
+
+function restart(){
+  idx = 0; answers.length = 0;
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('start').classList.remove('hidden');
+  window.scrollTo({top:0});
+}
+</script>
+</body>
+</html>
